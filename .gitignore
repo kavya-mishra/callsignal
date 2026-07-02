@@ -1,0 +1,10 @@
+﻿venv/
+__pycache__/
+*.pyc
+*.bin
+*.safetensors
+data/sentiment_scores.csv
+data/raw/transcripts/
+data/processed/
+.vscode/
+Thumbs.db
