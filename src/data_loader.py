@@ -1,34 +1,15 @@
-# src/data_loader.py
-# ─────────────────────────────────────────────────────────────
-# PURPOSE: Walk the Kaggle dataset folder structure, read every
-#          transcript, parse metadata from filenames, and produce
-#          one clean DataFrame saved to data/processed/.
-#
-# INPUT STRUCTURE:
-#   data/raw/transcripts/
-#       AMD/
-#           2017_Q4_amd.txt
-#           2018_Q1_amd.txt
-#       Apple/
-#           2017_Q4_apple.txt
-#           ...
-#
-# OUTPUT: data/processed/transcripts.csv
-#   columns: company, ticker, year, quarter, earnings_date,
-#            filename, transcript_text
-# ─────────────────────────────────────────────────────────────
 
 import os
 import re
 import pandas as pd
 
-# ── Configuration ─────────────────────────────────────────────
+
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_DIR = os.path.join(BASE_DIR, "data", "raw", "transcripts")
 OUTPUT_PATH = os.path.join(BASE_DIR, "data", "processed", "transcripts.csv")
 
 
-# ── Step 1: Parse metadata from a filename ────────────────────
+
 def parse_filename(filename: str) -> dict | None:
     """
     Extract year, quarter, and ticker from a filename like:
@@ -47,15 +28,14 @@ def parse_filename(filename: str) -> dict | None:
 
     Returns a dict with year, quarter, ticker — or None if no match.
     """
-    # Remove the .txt extension first
+    
     name = filename.replace(".txt", "")
 
-    # Apply the pattern
+    
     pattern = r"^(\d{4})_(Q\d)_(.+)$"
     match = re.match(pattern, name, re.IGNORECASE)
 
     if not match:
-        # Filename doesn't follow expected pattern — skip it
         return None
 
     year = int(match.group(1))    # e.g. 2017
